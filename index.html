@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Tresto Haven | Boutique Stay</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f7f4ed;
+      color: #24302b;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 7%;
+      background: rgba(255,255,255,0.97);
+      box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+    }
+
+    .logo {
+      font-size: 27px;
+      font-weight: 800;
+      color: #24302b;
+    }
+
+    .logo span {
+      color: #a67c52;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #24302b;
+      margin-left: 24px;
+      font-weight: 600;
+    }
+
+    nav a:hover {
+      color: #a67c52;
+    }
+
+    .hero {
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 50px 20px;
+
+      background:
+        linear-gradient(rgba(20,35,30,0.48), rgba(20,35,30,0.48)),
+        url("https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&w=1600&q=80")
+        center/cover;
+      color: white;
+    }
+
+    .hero-content {
+      max-width: 850px;
+    }
+
+    .hero h1 {
+      font-size: clamp(45px, 8vw, 80px);
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 20px;
+      line-height: 1.7;
+      margin-bottom: 30px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 15px 30px;
+      background: #a67c52;
+      color: white;
+      text-decoration: none;
+      border-radius: 30px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .button:hover {
+      transform: translateY(-3px);
+      background: #8e6947;
+    }
+
+    section {
+      padding: 80px 7%;
+      text-align: center;
+    }
+
+    .section-title {
+      font-size: 42px;
+      margin-bottom: 15px;
+    }
+
+    .section-title span {
+      color: #a67c52;
+    }
+
+    .section-subtitle {
+      max-width: 700px;
+      margin: 0 auto 45px;
+      color: #6d756f;
+      line-height: 1.7;
+    }
+
+    .rooms {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .room-card {
+      background: white;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+      transition: 0.3s;
+    }
+
+    .room-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .room-card img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+    }
+
+    .room-content {
+      padding: 25px;
+    }
+
+    .room-content h3 {
+      font-size: 25px;
+      margin-bottom: 10px;
+    }
+
+    .room-content p {
+      color: #6d756f;
+      line-height: 1.6;
+      margin-bottom: 15px;
+    }
+
+    .price {
+      color: #a67c52;
+      font-size: 22px;
+      font-weight: bold;
+      margin-bottom: 18px;
+    }
+
+    .amenities {
+      background: #24302b;
+      color: white;
+    }
+
+    .amenity-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .amenity {
+      padding: 25px 15px;
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 15px;
+    }
+
+    .amenity-icon {
+      font-size: 35px;
+      margin-bottom: 12px;
+    }
+
+    .amenity h3 {
+      margin-bottom: 8px;
+    }
+
+    .amenity p {
+      color: #cfd5d1;
+      line-height: 1.5;
+      font-size: 14px;
+    }
+
+    .about {
+      background: #eee8dd;
+    }
+
+    .about-content {
+      max-width: 800px;
+      margin: auto;
+    }
+
+    .about-content p {
+      color: #59645e;
+      line-height: 1.9;
+      font-size: 18px;
+    }
+
+    .reviews {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .review {
+      background: white;
+      border-radius: 16px;
+      padding: 30px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+    }
+
+    .stars {
+      color: #c58a2c;
+      font-size: 22px;
+      margin-bottom: 15px;
+    }
+
+    .review p {
+      color: #66706a;
+      line-height: 1.7;
+      margin-bottom: 15px;
+    }
+
+    .location {
+      background: white;
+    }
+
+    iframe {
+      width: 100%;
+      height: 360px;
+      border: 0;
+      border-radius: 18px;
+      margin-top: 30px;
+    }
+
+    .booking {
+      background: #a67c52;
+      color: white;
+    }
+
+    .booking .section-title span {
+      color: white;
+    }
+
+    .booking p {
+      max-width: 650px;
+      margin: 0 auto 25px;
+      line-height: 1.7;
+    }
+
+    footer {
+      background: #18211d;
+      color: #bcc4bf;
+      text-align: center;
+      padding: 25px;
+    }
+
+    @media (max-width: 850px) {
+      header {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+      }
+
+      nav a {
+        margin: 0 8px;
+      }
+
+      .rooms,
+      .reviews {
+        grid-template-columns: 1fr;
+      }
+
+      .amenity-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 500px) {
+      .amenity-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-title {
+        font-size: 34px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">
+      Tresto <span>Haven</span>
+    </div>
+
+    <nav>
+      <a href="#rooms">Rooms</a>
+      <a href="#amenities">Amenities</a>
+      <a href="#about">About</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#location">Location</a>
+      <a href="#booking">Book</a>
+    </nav>
+  </header>
+
+
+  <!-- HERO -->
+  <section class="hero">
+
+    <div class="hero-content">
+
+      <h1>Stay. Relax. Enjoy.</h1>
+
+      <p>
+        A peaceful boutique stay designed for comfortable escapes,
+        relaxing holidays and unforgettable moments.
+      </p>
+
+      <a href="#rooms" class="button">
+        Explore Rooms
+      </a>
+
+    </div>
+
+  </section>
+
+
+  <!-- ROOMS -->
+  <section id="rooms">
+
+    <h2 class="section-title">
+      Our <span>Rooms</span>
+    </h2>
+
+    <p class="section-subtitle">
+      Choose the perfect room for your stay.
+    </p>
+
+    <div class="rooms">
+
+      <div class="room-card">
+
+        <img
+          src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=80"
+          alt="Deluxe Room">
+
+        <div class="room-content">
+
+          <h3>Deluxe Room</h3>
+
+          <p>
+            Comfortable room with a king bed, modern bathroom
+            and relaxing city views.
+          </p>
+
+          <div class="price">
+            ₹3,500 / night
+          </div>
+
+          <a href="#booking" class="button">
+            Book Room
+          </a>
+
+        </div>
+
+      </div>
+
+
+      <div class="room-card">
+
+        <img
+          src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80"
+          alt="Premium Suite">
+
+        <div class="room-content">
+
+          <h3>Premium Suite</h3>
+
+          <p>
+            Spacious suite with a separate sitting area,
+            premium furnishings and balcony access.
+          </p>
+
+          <div class="price">
+            ₹5,500 / night
+          </div>
+
+          <a href="#booking" class="button">
+            Book Suite
+          </a>
+
+        </div>
+
+      </div>
+
+
+      <div class="room-card">
+
+        <img
+          src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=900&q=80"
+          alt="Family Room">
+
+        <div class="room-content">
+
+          <h3>Family Room</h3>
+
+          <p>
+            A spacious room designed for families with
+            comfortable beds and extra living space.
+          </p>
+
+          <div class="price">
+            ₹6,500 / night
+          </div>
+
+          <a href="#booking" class="button">
+            Book Room
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- AMENITIES -->
+  <section id="amenities" class="amenities">
+
+    <h2 class="section-title">
+      Hotel <span>Amenities</span>
+    </h2>
+
+    <p class="section-subtitle" style="color:#cfd5d1;">
+      Everything you need for a comfortable and relaxing stay.
+    </p>
+
+    <div class="amenity-grid">
+
+      <div class="amenity">
+        <div class="amenity-icon">📶</div>
+        <h3>Free Wi-Fi</h3>
+        <p>Fast Wi-Fi throughout the property.</p>
+      </div>
+
+      <div class="amenity">
+        <div class="amenity-icon">🏊</div>
+        <h3>Swimming Pool</h3>
+        <p>Relax by our beautiful outdoor pool.</p>
+      </div>
+
+      <div class="amenity">
+        <div class="amenity-icon">🍽️</div>
+        <h3>Restaurant</h3>
+        <p>Fresh local and international cuisine.</p>
+      </div>
+
+      <div class="amenity">
+        <div class="amenity-icon">🚗</div>
+        <h3>Free Parking</h3>
+        <p>Safe and convenient parking for guests.</p>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ABOUT -->
+  <section id="about" class="about">
+
+    <div class="about-content">
+
+      <h2 class="section-title">
+        About <span>Tresto Haven</span>
+      </h2>
+
+      <p>
+        Tresto Haven is a boutique hotel created for travelers who
+        want comfort, calm and thoughtful service. From our cozy rooms
+        to our welcoming staff, every detail is designed to make your
+        stay relaxing and memorable.
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- REVIEWS -->
+  <section id="reviews">
+
+    <h2 class="section-title">
+      Guest <span>Reviews</span>
+    </h2>
+
+    <p class="section-subtitle">
+      A few words from our happy guests.
+    </p>
+
+    <div class="reviews">
+
+      <div class="review">
+        <div class="stars">★★★★★</div>
+
+        <p>
+          "Beautiful rooms, friendly staff and a very peaceful atmosphere."
+        </p>
+
+        <strong>— Ananya</strong>
+      </div>
+
+
+      <div class="review">
+        <div class="stars">★★★★★</div>
+
+        <p>
+          "The rooms were clean and comfortable. We really enjoyed our stay."
+        </p>
+
+        <strong>— Adam</strong>
+      </div>
+
+
+      <div class="review">
+        <div class="stars">★★★★★</div>
+
+        <p>
+          "Perfect place for a weekend getaway. Would definitely visit again."
+        </p>
+
+        <strong>— Sara</strong>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- LOCATION -->
+  <section id="location" class="location">
+
+    <h2 class="section-title">
+      Find <span>Us</span>
+    </h2>
+
+    <p class="section-subtitle">
+      Located in a peaceful area with easy access to nearby attractions.
+    </p>
+
+    <p>
+      📍 Kochi, Kerala, India
+    </p>
+
+    <iframe
+      src="https://www.google.com/maps?q=Kochi,Kerala&output=embed"
+      loading="lazy">
+    </iframe>
+
+  </section>
+
+
+  <!-- BOOKING -->
+  <section id="booking" class="booking">
+
+    <h2 class="section-title">
+      Ready to <span>Stay?</span>
+    </h2>
+
+    <p>
+      Contact us to check availability and book your perfect room.
+    </p>
+
+    <a
+      href="https://wa.me/919876543210?text=Hi%20Tresto%20Haven!%20I%20would%20like%20to%20check%20room%20availability."
+      target="_blank"
+      class="button">
+      📱 Book on WhatsApp
+    </a>
+
+    <p style="margin-top:20px;">
+      📞 +91 98765 43210
+    </p>
+
+    <p>
+      ✉️ stay@trestohaven.com
+    </p>
+
+  </section>
+
+
+  <footer>
+    <p>
+      © 2026 Tresto Haven. All rights reserved.
+    </p>
+  </footer>
+
+
+  <script>
+    window.addEventListener("load", function() {
+      console.log("Welcome to Tresto Haven!");
+    });
+
+    const bookingButton = document.querySelector(
+      'a[href*="wa.me"]'
+    );
+
+    bookingButton.addEventListener("click", function() {
+      console.log("Booking button clicked");
+    });
+  </script>
+
+</body>
+</html>
